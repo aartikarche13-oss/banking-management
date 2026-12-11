@@ -9,7 +9,11 @@ use banking_db;
 create table customer(custmor_id int primary key,first_name varchar(50),last_name varchar(50),email varchar(100),phone varchar(10),AccountCreationDate date);
 
 desc customer;
+select *from customer;
+
 create table accounts(accountid int ,accounttype varchar(50),balance decimal(10,2));
+select *from accounts;
+
 create table transactions(transactionid int,transactindate date,account decimal(10,2),transactiontype varchar(20));
 create table branches(branchid int,branchname varchar(100),branchaddress varchar(200),branchphone varchar(15));
 create table accountbranches(assignmentdate date);
@@ -32,6 +36,55 @@ update customer set email="aartik12@gmail.com" where custmor_id=01;
 select *from customer where custmor_id=01;
 delete from accounts where accountid=02;
 select *from accounts;
+select *from customer;
 
+select first_name, last_name, email, phone from customer;
+select *from accounts where accounttype="saveing";
+select * from accounts where balance>2500;
+insert into transactions values (01,"2008-09-08",23456,"saveing"),(02,"2009-02-04",455433,"commen");
+select *from transactions where account between 1000 and 200000;
+select * from customer where custmor_id in (01,02);
+
+desc accounts;
+desc branches;
+desc customer;
+select *from branches;
+ALTER TABLE accounts
+ADD CONSTRAINT fk_accounts_customer
+FOREIGN KEY (customer_id)
+REFERENCES customer(custmor_id);
+
+ALTER TABLE accounts
+ADD branchid INT;
+ALTER TABLE branches
+ADD PRIMARY KEY (branchid);
+
+alter table accounts add  constraint fk_accounts_branches foreign key(branchid) references branches(branchid);
+
+alter table transactions add primary key (transactionid);
+alter table accounts modify  accountid int primary key;
+set sql_safe_updates=0;
+insert into customer(custmor_id,first_name,last_name,email,phone,birthdate) values (03,"sujata","karche","sujatakar23@gmail.com","2345654345","2007-06-05"),(04,"nivant","karche","nivantk34@gmail.com","9876785476","2008-03-05"),(05,"nandini","dive","nandinikj23@gmail.com","3456789234","2006-07-08");
+select * from customer;
+insert into accounts(accountid,customer_id,accounttype,balance) values (01,02,"commen",23454),(03,04,"saveing",76587),(05,03,"commen",76098),(04,05,"saveing",345553);
+select *from customer;
+insert into transactions values(03,"2007-01-04",34566,"saving"),(04,"2008-03-04",23455,"commen");
+ALTER TABLE customer
+CHANGE COLUMN custmor_id customer_id INT NOT NULL;
+ALTER TABLE transactions
+ADD COLUMN accountid INT;
+ALTER TABLE loan
+ADD COLUMN customer_id INT;
+ALTER TABLE transactions
+ADD CONSTRAINT fk_transactions_accounts
+FOREIGN KEY (accountid)
+REFERENCES accounts(accountid);
+ALTER TABLE loan
+ADD CONSTRAINT fk_loan_customer
+FOREIGN KEY (customer_id)
+REFERENCES customer(customer_id);
+SHOW CREATE TABLE accounts;
+SHOW CREATE TABLE transactions;
+SHOW CREATE TABLE loan;
 
 
