@@ -86,5 +86,16 @@ REFERENCES customer(customer_id);
 SHOW CREATE TABLE accounts;
 SHOW CREATE TABLE transactions;
 SHOW CREATE TABLE loan;
+ delete from transactions where transactionid = 02;
+ delete from accounts
+where accountid = 02;
+
+select *from transactions;
+select *from transactions;
+SELECT * FROM transactions
+WHERE transactionid = 02;
+
+SELECT * FROM accounts
+WHERE accountid = 02;
 
 
