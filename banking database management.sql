@@ -97,5 +97,87 @@ WHERE transactionid = 02;
 
 SELECT * FROM accounts
 WHERE accountid = 02;
+select *from customer;
 
-
+select *from customer where first_name like "s%";
+SELECT AccountID, AccountType, Balance
+FROM Accounts;
+select *from accounts;
+select *from accounts  balance where balance<15000;
+select *from transactions where account between 1000 and 10000;
+select *from customer where customer_id=01 and 02;
+select *from customer where first_name like "A%";
+SELECT *
+FROM Customer
+ORDER BY first_name ASC;
+SELECT *
+FROM Accounts
+ORDER BY Balance DESC;
+SELECT DISTINCT AccountType
+FROM Accounts;
+SELECT *
+FROM Accounts
+ORDER BY Balance DESC
+LIMIT 3;
+SELECT *
+FROM Transactions
+LIMIT 5 OFFSET 2;
+select *from customer where last_name like "%";
+select * from transactions order by account limit 5;
+select distinct transactiontype from transactions;
+select * from transactions limit 1 offset 2;
+SELECT *FROM Customer WHERE Phone IS NULL;
+SELECT *
+FROM Customer
+WHERE Email IS NOT NULL;
+select *from customer where email IS NULL;
+select *from accounts where balance is not null;
+SELECT AccountID,
+       Balance,
+       CASE
+           WHEN Balance >= 50000 THEN 'Premium Account'
+           WHEN Balance >= 25000 THEN 'Standard Account'
+           ELSE 'Basic Account'
+       END AS AccountCategory
+FROM Accounts;
+SELECT TransactionID,
+       account AS Amount,
+       CASE
+           WHEN account >= 20000 THEN 'High Transaction'
+           WHEN account >= 10000 THEN 'Medium Transaction'
+           ELSE 'Low Transaction'
+       END AS TransactionCategory
+FROM Transactions;
+SELECT AccountID,
+       Balance,
+       RANK() OVER (ORDER BY Balance DESC) AS BalanceRank
+FROM Accounts;
+SELECT
+    transactionid,
+    account,
+    SUM(account) OVER (
+        ORDER BY transactindate, transactionid
+    ) AS RunningTotal
+FROM transactions;
+SELECT TransactionID,
+       Account,
+       AVG(Account) OVER () AS AverageTransaction
+FROM Transactions;
+SELECT
+    customer_id,
+    accountid,
+    balance,
+    RANK() OVER (ORDER BY balance DESC) AS BalanceRank
+FROM accounts;
+SELECT
+    accountid,
+    balance,
+    SUM(balance) OVER (
+        ORDER BY accountid
+    ) AS RunningTotal
+FROM accounts;
+SELECT
+    transactionid,
+    account AS Amount,
+    MAX(account) OVER () AS MaximumTransaction
+FROM transactions;
