@@ -257,3 +257,86 @@ SELECT *
 FROM Transactions
 WHERE TransactionType IN ('saving','commen')
 ORDER BY TransactinDate DESC;
+select * from customer;
+SELECT
+First_Name,
+UPPER(First_Name) AS UpperCaseName
+FROM customer;
+SELECT
+First_Name,
+LOWER(First_Name) AS LowerCaseName
+FROM customer;
+SELECT
+First_Name,
+LENGTH(First_Name) AS NameLength
+FROM customer;
+SELECT
+First_Name,
+LEFT(First_Name,3) AS Initials
+FROM customer;
+SELECT
+CONCAT(First_Name,' - ',Last_Name) AS FullName
+FROM customer;
+SELECT ROUND(1256.75) AS Rounded_Value;
+SELECT CEIL(1256.25) AS Ceiling_Value;
+SELECT FLOOR(1256.75) AS Floor_Value;
+SELECT ABS(-2500) AS Absolute_Value;
+SELECT MOD(25,4) AS Remainder;
+select * from customer;
+SELECT CURDATE(); 
+SELECT NOW();
+SELECT
+Customer_ID,
+YEAR(birthdate) AS BirthYear
+FROM customer;
+SELECT
+Customer_ID,
+MONTH(Birthdate) AS BirthMonth
+FROM customer;
+SELECT
+Customer_ID,
+DATEDIFF(CURDATE(),Birthdate) AS Days
+FROM customer;
+SELECT
+    First_Name,
+    Birthdate,
+    IF(YEAR(Birthdate) <= 1995,
+       'Adult',
+       'Young') AS Category
+FROM Customer;
+SELECT
+    First_Name,
+    IFNULL(Phone, 'Not Available') AS PhoneNumber
+FROM Customer;
+SELECT GREATEST(
+'2000-09-20',
+'1995-06-18',
+'1997-09-12',
+'1993-11-25'
+) AS LatestBirthDate;
+
+SELECT
+    First_Name,
+    NULLIF(First_Name,'Priya') AS Result
+FROM Customer;
+SELECT SUM(Balance) as total_balance
+FROM Accounts;
+SELECT AVG(Balance) AS average_balance
+FROM Accounts;
+SELECT MAX(Balance) AS highest_balance
+FROM Accounts;
+SELECT MIN(Balance) AS lowest_balance
+FROM Accounts;
+SELECT COUNT(*) AS total_accounts
+FROM Accounts;
+SELECT 
+    AccountType,
+    SUM(Balance) AS TotalBalance
+FROM Accounts
+GROUP BY AccountType;
+SELECT 
+    AccountType,
+    SUM(Balance) AS TotalBalance
+FROM Accounts
+GROUP BY AccountType
+HAVING SUM(Balance) > 25000;
