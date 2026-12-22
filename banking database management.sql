@@ -181,3 +181,79 @@ SELECT
     account AS Amount,
     MAX(account) OVER () AS MaximumTransaction
 FROM transactions;
+select *from customer where email like "%gmail%";
+SELECT *
+FROM Customer
+WHERE Last_Name LIKE '%kar';
+select *from customer where first_name like "R%";
+select *from customer where email like "yahoo";
+select *from customer where last_name like "%p";
+select *from customer where phone like "%99";
+SELECT *
+FROM Accounts
+WHERE AccountType IN ('Savings', 'Current');
+SELECT *
+FROM Transactions
+WHERE TransactionType IN ('saving', 'commen');
+SELECT *
+FROM Customer
+WHERE Customer_ID IN (01,02,03);
+select *from transactions where Transactiontype in ("saving","commen");
+select *from customer where  customer_id=01;
+select *from customer where  customer_id=02;
+select *from accounts;
+
+SELECT *
+FROM Accounts
+WHERE AccountType IN ('Salary', 'Savings');
+SELECT *
+FROM Customer
+ORDER BY Last_Name ASC;
+SELECT *
+FROM Accounts
+ORDER BY Balance DESC;
+SELECT *
+FROM Transactions
+ORDER BY Transactindate DESC;
+select *from customer where first_name ;
+select accountid,row_number() over (  order by accounttype asc) as account_2 from accounts;
+select accountid,row_number() over (order by balance desc) as transac_balance from accounts;
+select * ,row_number() over ( partition by first_name order by  phone asc) as customer_1 from customer;
+SELECT *
+FROM transactions
+ORDER BY account DESC
+LIMIT 3;
+SELECT *
+FROM customer
+LIMIT 4;
+SELECT *
+FROM accounts
+LIMIT 3 OFFSET 2;
+SELECT *
+FROM transactions
+ORDER BY transactindate DESC
+LIMIT 5;
+SELECT *
+FROM customer
+ORDER BY first_name ASC;
+SELECT *
+FROM accounts
+ORDER BY accounttype ASC;
+SELECT *
+FROM transactions
+ORDER BY account DESC;
+SELECT *
+FROM customer
+ORDER BY birthdate ASC;
+SELECT *
+FROM Accounts
+WHERE AccountType = 'Savings'
+ORDER BY Balance DESC;
+SELECT *
+FROM Customer
+WHERE First_Name LIKE 'S%'
+LIMIT 5;
+SELECT *
+FROM Transactions
+WHERE TransactionType IN ('saving','commen')
+ORDER BY TransactinDate DESC;
