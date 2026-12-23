@@ -340,3 +340,81 @@ SELECT
 FROM Accounts
 GROUP BY AccountType
 HAVING SUM(Balance) > 25000;
+Select
+    LoanID,
+    Customer_ID, Loanaccount, RANK() OVER(
+        ORDER BY LoanAccount DESC
+    ) AS LoanRank
+FROM Loan;
+
+select
+    LoanID,
+    Customer_ID,
+    LoanAccount,
+    DENSE_RANK() OVER(
+        ORDER BY LoanAccount DESC
+    ) AS DenseRank
+FROM Loan;
+SELECT
+    LoanID,
+    Customer_ID,
+    LoanAccount,
+    ROW_NUMBER() OVER(
+        ORDER BY LoanAccount DESC
+    ) AS RowNumber
+FROM Loan;
+SELECT
+    LoanID,
+    Customer_ID,
+    LoanAccount,
+    ROW_NUMBER() OVER(
+        PARTITION BY Customer_ID
+        ORDER BY Loanaccount DESC
+    ) AS RowNum
+FROM Loan;
+SELECT
+    LoanID, Customer_ID,LoanAccount,
+    SUM(LoanAccount) OVER(
+        ORDER BY LoanAccount DESC
+    ) AS RunningTotal
+FROM Loan;
+SELECT
+    LoanID,
+    Customer_ID,
+    LoanAccount,
+    LAG(LoanAccount) OVER(
+        ORDER BY LoanAccount DESC
+    ) AS PreviousLoanAmount
+FROM Loan;
+SELECT
+    LoanID, Customer_ID, LoanAccount,
+    LEAD(LoanAccount) OVER(
+        ORDER BY LoanAccount DESC
+    ) AS NextLoanAmount
+FROM Loan;
+select a.accountid, a.accounttype, a.Balance, t.transactionID, t.TransactinDate, t.TransactionType, t.account FROM Accounts a INNER JOIN Transactions t ON a.AccountID = t.AccountID;
+
+select a.accountid,a.accounttype,a.balance ,t.transactionid,t.transactindate,t.transactiontype ,t.account from accounts a left join transactions t on a.accountid=t.accountid;
+
+SELECT a.AccountID, a.AccountType, a.Balance, t.TransactionID, t.TransactinDate, t.TransactionType, t.AccountID FROM Accounts a INNER JOIN Transactions t ON a.AccountID = t.AccountID
+WHERE a.AccountType = 'Savings';
+
+INSERT INTO Accounts (AccountID, AccountType, Balance)
+VALUES
+(101, 'Savings', 25000),
+(102, 'Salary', 45000),
+(103, 'Current', 60000),
+(104, 'Savings', 15000),
+(105, 'Salary', 55000);
+INSERT INTO Transactions 
+(TransactionID, TransactinDate, AccountID, TransactionType, account)
+VALUES
+(201, '2026-12-01', 101, 'Deposit', 5000),
+(202, '2026-12-02', 101, 'Payment', 2000),
+(203, '2026-12-03', 102, 'Deposit', 10000),
+(204, '2026-12-04', 102, 'Payment', 3000),
+(205, '2026-12-05', 103, 'Deposit', 15000),
+(206, '2026-12-06', 104, 'Payment', 1000),
+(207, '2026-12-07', 105, 'Deposit', 8000);
+SELECT Accounts.Balance FROM Transactions INNER JOIN Accounts ON Transactions.AccountID = Accounts.AccountID WHERE Accounts.Balance > 30000 ORDER BY Accounts.Balance;
+
