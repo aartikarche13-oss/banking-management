@@ -418,3 +418,19 @@ VALUES
 (207, '2026-12-07', 105, 'Deposit', 8000);
 SELECT Accounts.Balance FROM Transactions INNER JOIN Accounts ON Transactions.AccountID = Accounts.AccountID WHERE Accounts.Balance > 30000 ORDER BY Accounts.Balance;
 
+select avg(account) from transactions;
+select *from transactions where account> (select avg(account) from transactions);
+
+select accountid ,accounttype,balance,customer_id from accounts where balance> (select avg(balance) from accounts) order by balance desc;
+select accountid ,accounttype,balance,customer_id from accounts where accountid in (select accountid  from transactions where transactiontype="Deposit");
+SELECT
+    AccountID,
+    AccountType,
+    Balance,
+    Customer_ID
+FROM Accounts
+WHERE Balance =
+(
+    SELECT MAX(Balance)
+    FROM Accounts
+);
