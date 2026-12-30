@@ -423,14 +423,48 @@ select *from transactions where account> (select avg(account) from transactions)
 
 select accountid ,accounttype,balance,customer_id from accounts where balance> (select avg(balance) from accounts) order by balance desc;
 select accountid ,accounttype,balance,customer_id from accounts where accountid in (select accountid  from transactions where transactiontype="Deposit");
+SELECT AccountID, AccountType, Balance, Customer_ID FROM Accounts WHERE Balance =(SELECT MAX(Balance) FROM Accounts);
+CREATE VIEW High_Balance_Accounts AS
 SELECT
     AccountID,
     AccountType,
     Balance,
     Customer_ID
 FROM Accounts
-WHERE Balance =
-(
-    SELECT MAX(Balance)
-    FROM Accounts
-);
+WHERE Balance > 30000;
+SELECT *
+FROM High_Balance_Accounts;
+
+DESC Accounts;
+
+DESC Transactions;
+
+CREATE OR REPLACE VIEW High_Balance_Accounts AS
+SELECT
+    a.accountid,
+    a.accounttype,
+    a.balance,
+    a.customer_id,
+    t.transactionid,
+    t.transactindate,
+    t.transactiontype,
+    t.account
+FROM Accounts a
+INNER JOIN Transactions t
+ON a.accountid = t.accountid
+WHERE a.balance > 30000;
+
+
+
+
+SELECT
+    AccountID,
+    AccountType,
+    Balance,
+    Customer_ID,
+    Transactionid,
+    TransactinDate,
+    TransactionType,
+    account
+FROM High_Balance_Accounts
+ORDER BY Balance DESC;
